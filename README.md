@@ -37,7 +37,7 @@ a universal pc game launcher that auto scans drives, manual file additon tracks 
 ## 🐛 bugs & feedback
 for any bugs u may encounter join the discord and lmk in the bug channel or [open an issue](../../issues) right here on github:
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/6ayEVqJr5z)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/27Qfu9X4)
 
 
 
