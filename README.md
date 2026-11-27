@@ -1,4 +1,4 @@
-﻿# 🦀 Crab Cove
+# 🦀 Crab Cove
 
 a universal pc game launcher that auto scans drives, manual file additon tracks sessions, organize main games allat
 
@@ -30,7 +30,7 @@ a universal pc game launcher that auto scans drives, manual file additon tracks 
 1. go to the [**Releases**](../../releases) page on the right side of this repo.
 2. download the latest `.zip` for windows.
 3. extract the folder anywhere on ur pc and run **`Crab Cove.exe`**.
-*(click **More info -> Run anyway** if windows throws the blue unknown publisher popup on first launch—proper code signing is on the roadmap.)*
+*(click **More info -> Run anyway** if windows throws the blue unknown publisher popup on first launch-im not doing code signing rn i will if it becomes a big enough complaint.)*
 
 ---
 
