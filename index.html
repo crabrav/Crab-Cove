@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' crab: https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Crab Cove</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-view="arc">
+  <!-- living background: the selected game's art, drifting light, bubbles -->
+  <div id="bg" aria-hidden="true">
+    <div class="hero" id="hero-a"></div>
+    <div class="hero" id="hero-b"></div>
+    <div id="aurora"><i></i><i></i><i></i></div>
+    <canvas id="bubbles"></canvas>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <header class="top">
+    <div id="logo" class="brand" title="Crab Cove">
+      <svg class="crab" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb066" /><stop offset=".55" stop-color="#ff5e62" /><stop offset="1" stop-color="#d6246e" />
+          </linearGradient>
+        </defs>
+        <g class="legs" stroke="#ff6a5c" stroke-width="2.6" stroke-linecap="round" fill="none">
+          <path d="M18 40 L8 46 L6 54" /><path d="M20 45 L12 53 L11 60" />
+          <path d="M46 40 L56 46 L58 54" /><path d="M44 45 L52 53 L53 60" />
+        </g>
+        <g class="claw l"><path d="M16 30 C5 28 2 16 8 9 C10 7 13 8 13 11 C13 14 11 16 14 18 C16 19 19 18 19 15 C19 12 21 10 23 11 C26 13 24 25 16 30 Z" fill="url(#shell)" /></g>
+        <g class="claw r"><path d="M48 30 C59 28 62 16 56 9 C54 7 51 8 51 11 C51 14 53 16 50 18 C48 19 45 18 45 15 C45 12 43 10 41 11 C38 13 40 25 48 30 Z" fill="url(#shell)" /></g>
+        <ellipse cx="32" cy="41" rx="17" ry="12.5" fill="url(#shell)" />
+        <path d="M22 36 C26 31 38 31 42 36" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none" stroke-linecap="round" />
+        <g class="eyes"><path d="M26 31 L25 24 M38 31 L39 24" stroke="#ff8a5c" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="25" cy="22.5" r="3.6" fill="#fff" /><circle cx="39" cy="22.5" r="3.6" fill="#fff" />
+          <circle cx="25.6" cy="22.8" r="1.7" fill="#0a0f18" /><circle cx="39.6" cy="22.8" r="1.7" fill="#0a0f18" /></g>
+      </svg>
+      <span class="word">CRAB<b>COVE</b></span>
+    </div>
+
+    <nav id="chips" class="glass seg">
+      <button data-filter="all">All<em></em></button>
+      <button data-filter="favorites">Favorites<em></em></button>
+      <button data-filter="recent">Recent<em></em></button>
+      <button data-filter="steam">Steam<em></em></button>
+      <button data-filter="epic">Epic<em></em></button>
+      <button data-filter="manual">PC<em></em></button>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <label class="glass search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16 L21 21" /></svg>
+      <input id="search" type="text" placeholder="Search your cove" autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
+    </label>
+
+    <div id="views" class="glass seg icons">
+      <button data-view="arc" title="Cove view (G)" aria-label="Cove view"><svg viewBox="0 0 24 24"><rect x="9" y="5" width="6" height="14" rx="1.5" /><rect x="2.5" y="8" width="4.5" height="9" rx="1.2" /><rect x="17" y="8" width="4.5" height="9" rx="1.2" /></svg></button>
+      <button data-view="reef" title="Reef view (G)" aria-label="Reef view"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="8" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="8" rx="1.5" /><rect x="3" y="13" width="7.5" height="8" rx="1.5" /><rect x="13.5" y="13" width="7.5" height="8" rx="1.5" /></svg></button>
+    </div>
+    <button id="btn-add" class="glass ico" title="Add games" aria-label="Add games"><svg viewBox="0 0 24 24"><path d="M12 5 V19 M5 12 H19" /></svg></button>
+    <button id="btn-tune" class="glass ico" title="View options" aria-label="View options"><svg viewBox="0 0 24 24"><path d="M4 7 H14 M18 7 H20 M4 17 H8 M12 17 H20" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg></button>
+    <button id="btn-refresh" class="glass ico" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M19 8 A8 8 0 1 0 20 13 M19 3 V8 H14" /></svg></button>
+  </header>
+
+  <main>
+    <section id="arc"><div id="track"></div></section>
+    <section id="reef"><div id="reef-grid"></div></section>
+    <div id="empty" class="empty" hidden>
+      <div class="big">🦀</div>
+      <h2 id="empty-title"></h2>
+      <p id="empty-text"></p>
+    </div>
+  </main>
+
+  <aside id="stage" hidden>
+    <img id="st-logo" alt="" hidden />
+    <h1 id="st-title"></h1>
+    <div id="st-chips" class="pills"></div>
+    <div class="actions">
+      <button id="btn-play" class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5 L20 12 L7 19.5 Z" /></svg><span>PLAY</span></button>
+      <button id="btn-fav" class="glass ico" title="Favorite (F)" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 3.5 L14.6 9 L20.5 9.7 L16.2 13.8 L17.4 19.7 L12 16.8 L6.6 19.7 L7.8 13.8 L3.5 9.7 L9.4 9 Z" /></svg></button>
+      <button id="btn-more" class="glass ico" title="More" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="18.5" cy="12" r="1.6" /></svg></button>
+    </div>
+  </aside>
+
+  <footer class="hints">
+    <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> browse</span><span><kbd>Enter</kbd> play</span><span><kbd>F</kbd> favorite</span><span><kbd>G</kbd> switch view</span><span><kbd>Ctrl</kbd><kbd>K</kbd> jump to anything</span></div>
+    <div id="status"></div>
+  </footer>
+
+  <div id="tune" class="pop glass" hidden>
+    <h3>Sort by</h3>
+    <label><input type="radio" name="sort" value="recent" /> Recently played</label>
+    <label><input type="radio" name="sort" value="name" /> Name</label>
+    <label><input type="radio" name="sort" value="size" /> Size on disk</label>
+    <h3>Show</h3>
+    <label><input type="checkbox" id="chk-uninstalled" /> Games that aren't installed</label>
+    <label><input type="checkbox" id="chk-hidden" /> Hidden games</label>
+    <h3>Effects</h3>
+    <label><input type="radio" name="effects" value="calm" /> <span>Calm <small>still background, light on CPU</small></span></label>
+    <label><input type="radio" name="effects" value="live" /> <span>Live <small>drifting light and bubbles</small></span></label>
+    <label><input type="radio" name="effects" value="minimal" /> <span>Minimal <small>no blur or reflections</small></span></label>
+    <h3>While you play</h3>
+    <label><input type="checkbox" id="chk-hide" /> <span>Minimize while a game runs <small>and come back when it closes</small></span></label>
+    <p id="gpu-status"></p>
+    <button id="btn-log">Open log file</button>
+  </div>
+
+  <div id="addmenu" class="pop glass" hidden>
+    <button data-add="exe">Add a game (.exe)</button>
+    <button data-add="scan">Scan a folder for games…</button>
+    <p>Tip: drop an .exe, a shortcut or a games folder anywhere on the window.</p>
+  </div>
+
+  <div id="menu" class="pop glass" hidden>
+    <button data-m="folder">Open install folder</button>
+    <button data-m="hide">Hide</button>
+    <button data-m="cover">Set cover image…</button>
+    <button data-m="remove">Remove from Crab Cove</button>
+  </div>
+
+  <div id="palette" class="overlay" hidden>
+    <div class="dialog glass">
+      <input id="pal-input" type="text" placeholder="Jump to a game or run a command…" autocomplete="off" spellcheck="false" />
+      <div id="pal-list"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay" hidden>
+    <div class="dialog glass">
+      <h2>Games found</h2>
+      <div id="scan-list"></div>
+      <div class="row"><button id="scan-cancel" class="btn">Cancel</button><button id="scan-add" class="btn primary">Add selected</button></div>
+    </div>
+  </div>
+
+  <div id="drop" class="overlay drop" hidden><div><b>Drop to add</b><span>.exe files, shortcuts or whole games folders</span></div></div>
+  <div id="burst"></div>
+  <div id="toast" class="glass" hidden></div>
+
+  <script src="ui/logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

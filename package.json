@@ -1,0 +1,34 @@
+{
+  "name": "crab-cove",
+  "version": "0.2.0",
+  "description": "Crab Cove - a universal game launcher (Steam, Epic and your own games)",
+  "author": "Crab Cove",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "scan": "node src/cli.js",
+    "watch": "node src/cli.js --watch",
+    "test": "node test/run.js && node test/library.test.js && node test/ui.test.js",
+    "dist": "electron-builder --win portable",
+    "release": "powershell -ExecutionPolicy Bypass -File make-release.ps1"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^4.0.1"
+  },
+  "build": {
+    "appId": "com.crabcove.app",
+    "productName": "Crab Cove",
+    "directories": { "output": "dist" },
+    "asar": false,
+    "files": ["main.js", "preload.js", "app.js", "index.html", "style.css", "package.json", "src/**", "ui/**", "build/icon.ico"],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "artifactName": "Crab-Cove-${version}-portable.${ext}",
+      "signAndEditExecutable": false
+    }
+  },
+  "license": "MIT"
+}
