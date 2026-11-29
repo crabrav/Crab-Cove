@@ -45,29 +45,28 @@ for any bugs u may encounter join the discord and lmk in the bug channel or [ope
 
 ---
 
-## 🗺️ planned updates (roadmap)
+## 🗺️ In Development (roadmap)
 
 ### 🌐 more games & discovery
-- [ ] **more storefronts & platforms:** auto-detecting more pc gaming platforms and libraries so everything really is in one place.
-- [ ] **watched folders:** automatically watching custom game folders and adding new installs in real time without having to re-scan by hand.
+- [✔️] **more storefronts & platforms:** auto-detecting more pc gaming platforms and libraries so everything really is in one place.
+- [✔️] **watched folders:** automatically watching custom game folders and adding new installs in real time without having to re-scan by hand.
 - [ ] **auto cover art:** automatically searching and pulling real cover art for standalone/custom games.
 
 ### 🛠️ convenience & library tools
 - [ ] **one-click install, uninstall & verify:** manage game files directly from the launcher with a live download progress ring on the game card.
-- [ ] **collections, tags & backlog status:** organize games with custom collections, tags, backlog statuses (*not started*, *playing*, *finished*), and sorting by play time.
-- [ ] **"pick a game for me":** random game picker with filters like *under 5 gb* or *never played*.
-- [ ] **per-game launch options:** custom launch arguments, run as admin, or pointing to a different `.exe` per game.
-- [ ] **built-in update checker:** checks github releases automatically and lets u know when a new version drops.
+- [✔️] **collections, tags & backlog status:** organize games with custom collections, tags, backlog statuses (*not started*, *playing*, *finished*), and sorting by play time.
+- [✔️] **"pick a game for me":** random game picker with filters like *under 5 gb* or *never played*.
+- [✔️] **per-game launch options:** custom launch arguments, run as admin, or pointing to a different `.exe` per game.
+- [✔️] **built-in update checker:** checks github releases automatically and lets u know when a new version drops.
 
 ### 📊 stats & customization
-- [ ] **storage view:** see which games are eating up the most space across each of your drives.
-- [ ] **play stats & recaps:** weekly hours, most played games, play streaks, and yearly recaps.
-- [ ] **screenshots gallery:** view local game screenshots in a gallery strip inside each game's page.
-- [ ] **ui sounds & more themes:** optional toggleable sound effects (selection pops and launch whooshes) plus more color themes.
+- [✔️] **storage view:** see which games are eating up the most space across each of your drives.
+- [✔️] **play stats & recaps:** weekly hours, most played games, play streaks, and yearly recaps.
+- [✔️] **screenshots gallery:** view local game screenshots in a gallery strip inside each game's page.
+- [✔️] **ui sounds & more themes:** optional toggleable sound effects (selection pops and launch whooshes) plus more color themes.
 
 ### 🖥️ windows integration
-- [ ] **hotkeys & taskbar shortcuts:** global hotkey to pull up crab cove from anywhere, start with windows, and quick-launch recent games from the taskbar right-click menu.
-- [ ] **discord rich presence:** shows whatever game ur playing on your discord status.
-- [ ] **code signing & winget:** proper publisher signing so windows smartscreen stops crying on first launch, plus `winget` install support.
+- [✔️] **hotkeys & taskbar shortcuts:** global hotkey to pull up crab cove from anywhere, start with windows, and quick-launch recent games from the taskbar right-click menu.
+- [✔️] **discord rich presence:** shows whatever game ur playing on your discord status.
 
 luv u
